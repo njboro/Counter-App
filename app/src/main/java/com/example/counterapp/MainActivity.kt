@@ -9,23 +9,17 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableIntStateOf
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.counterapp.ui.theme.CounterAppTheme
 import com.example.counterapp.viewmodel.CounterViewModel
 
@@ -35,10 +29,8 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             CounterAppTheme {
-
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    Greeting(
-                        name = "Android",
+                    CounterAppUsingViewModel(
                         modifier = Modifier.padding(innerPadding)
                     )
                 }
@@ -48,46 +40,40 @@ class MainActivity : ComponentActivity() {
 }
 
 @Composable
-fun Greeting(name: String, modifier: Modifier = Modifier) {
-    var counter by rememberSaveable() { mutableStateOf(0) }
-    Column(modifier = modifier,
+fun CounterAppUsingViewModel(
+    modifier: Modifier = Modifier,
+    viewModel: CounterViewModel = viewModel()
+) {
+    Column(
+        modifier = modifier.fillMaxSize(),
         verticalArrangement = Arrangement.Center,
-        horizontalAlignment = Alignment.CenterHorizontally) {
-        Text( text = "Hello $name")
-        Spacer(modifier = Modifier.padding(16.dp))
-
-        Text( text = "Count: $counter",
-            style = MaterialTheme.typography.headlineMedium)
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
+        Text(
+            text = "Count: ${viewModel.count}",
+            style = MaterialTheme.typography.headlineMedium
+        )
         Spacer(modifier = Modifier.padding(16.dp))
         Row {
-            Button(onClick = {
-            counter++ }) {
+            Button(onClick = { viewModel.increase() }) {
                 Text("Increment")
             }
             Spacer(modifier = Modifier.padding(8.dp))
-            Button(onClick = { counter-- }) {
+            Button(onClick = { viewModel.decrease() }) {
                 Text("Decrement")
             }
-
             Spacer(modifier = Modifier.padding(8.dp))
-
-            Button(onClick = { counter = 0 }) {
+            Button(onClick = { viewModel.reset() }) {
                 Text("Reset")
             }
-
         }
     }
 }
 
-@Composable
-fun CounterAppUsingViewModel(viewModel: CounterViewModel = viewModel()) {
-
-}
-
 @Preview(showBackground = true)
 @Composable
-fun GreetingPreview() {
+fun CounterAppPreview() {
     CounterAppTheme {
-        Greeting("Android")
+        CounterAppUsingViewModel()
     }
 }

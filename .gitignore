@@ -24,3 +24,5 @@ local.properties
 /.idea/misc.xml
 /.idea/runConfigurations.xml
 /.idea/vcs.xml
+/.idea/appInsightsSettings.xml
+/.idea/planningMode.xml
